@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sip & Mix - Blueprint Floor Plan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #2c3e50;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 36px;
+        }
+        
+        .specs {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .blueprint-container {
+            background: #1a2332;
+            padding: 40px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .floor-plan {
+            background: white;
+            border: 3px solid #3498db;
+            padding: 20px;
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 1200px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            grid-template-rows: auto auto auto;
+            gap: 0;
+            height: 800px;
+            border: 2px solid #3498db;
+        }
+        
+        .area {
+            border: 1px solid #bdc3c7;
+            padding: 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .area-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .area-details {
+            font-size: 12px;
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+        
+        .entrance {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            grid-column: 1;
+            grid-row: 1;
+        }
+        
+        .ordering-counter {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            grid-column: 2;
+            grid-row: 1;
+        }
+        
+        .seating {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            grid-column: 1;
+            grid-row: 2;
+        }
+        
+        .customization-bar {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            grid-column: 2;
+            grid-row: 2;
+        }
+        
+        .prep-area {
+            background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+            color: white;
+            grid-column: 1;
+            grid-row: 3;
+        }
+        
+        .storage-back {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+            grid-column: 2;
+            grid-row: 3;
+        }
+        
+        .area-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .dimensions {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+        
+        .legend {
+            margin-top: 30px;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .legend-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .legend-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            border: 2px solid #2c3e50;
+        }
+        
+        .legend-text {
+            flex: 1;
+        }
+        
+        .legend-text strong {
+            display: block;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+        
+        .legend-text span {
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        .notes {
+            margin-top: 20px;
+            background: #fff3cd;
+            padding: 20px;
+            border-left: 4px solid #f39c12;
+            border-radius: 5px;
+        }
+        
+        .notes-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .notes ul {
+            margin-left: 20px;
+            color: #7f8c8d;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏗️ Sip & Mix - Floor Plan Blueprint</h1>
+        <p class="specs">1700 SqFt | Tulsa, OK | Multi-Purpose Building</p>
+        
+        <div class="blueprint-container">
+            <div class="floor-plan">
+                <div class="grid">
+                    <!-- Entrance Area -->
+                    <div class="area entrance">
+                        <div class="dimensions">~400 sqft</div>
+                        <div class="area-icon">🚪</div>
+                        <div class="area-title">ENTRANCE & WAITING</div>
+                        <div class="area-details">
+                            • Welcoming entrance<br>
+                            • Digital menu boards<br>
+                            • Order pickup area<br>
+                            • QR code ordering stations
+                        </div>
+                    </div>
+                    
+                    <!-- Ordering Counter -->
+                    <div class="area ordering-counter">
+                        <div class="dimensions">~500 sqft</div>
+                        <div class="area-icon">💳</div>
+                        <div class="area-title">ORDERING COUNTER</div>
+                        <div class="area-details">
+                            • Main POS stations (2-3)<br>
+                            • Digital displays<br>
+                            • Mobile order pickup<br>
+                            • Quick service layout
+                        </div>
+                    </div>
+                    
+                    <!-- Seating Area -->
+                    <div class="area seating">
+                        <div class="dimensions">~350 sqft</div>
+                        <div class="area-icon">🪑</div>
+                        <div class="area-title">CUSTOMER SEATING</div>
+                        <div class="area-details">
+                            • 8-10 tables<br>
+                            • Bar seating<br>
+                            • Instagram-worthy spots<br>
+                            • Power outlets & USB ports
+                        </div>
+                    </div>
+                    
+                    <!-- Customization Bar -->
+                    <div class="area customization-bar">
+                        <div class="dimensions">~450 sqft</div>
+                        <div class="area-icon">🥤</div>
+                        <div class="area-title">CUSTOMIZATION BAR</div>
+                        <div class="area-details">
+                            • Flavor stations (20+ options)<br>
+                            • Soda dispensers<br>
+                            • Toppings bar<br>
+                            • Ice & garnish stations<br>
+                            • Self-serve customization area
+                        </div>
+                    </div>
+                    
+                    <!-- Prep Area -->
+                    <div class="area prep-area">
+                        <div class="dimensions">~300 sqft</div>
+                        <div class="area-icon">👨‍🍳</div>
+                        <div class="area-title">PREP KITCHEN</div>
+                        <div class="area-details">
+                            • Blending stations<br>
+                            • Prep counters<br>
+                            • Sinks & cleaning<br>
+                            • Refrigeration units
+                        </div>
+                    </div>
+                    
+                    <!-- Storage & Back Office -->
+                    <div class="area storage-back">
+                        <div class="dimensions">~400 sqft</div>
+                        <div class="area-icon">📦</div>
+                        <div class="area-title">STORAGE & BACK OFFICE</div>
+                        <div class="area-details">
+                            • Dry storage<br>
+                            • Walk-in cooler/freezer<br>
+                            • Office space<br>
+                            • Employee break room<br>
+                            • Restroom access
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">📋 Area Breakdown</div>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Entrance & Waiting</strong>
+                        <span>First impressions & order pickup</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Ordering Counter</strong>
+                        <span>POS & order processing</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Customer Seating</strong>
+                        <span>Comfortable dining space</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Customization Bar</strong>
+                        <span>The heart of the experience</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Prep Kitchen</strong>
+                        <span>Behind-the-scenes preparation</span>
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);"></div>
+                    <div class="legend-text">
+                        <strong>Storage & Back Office</strong>
+                        <span>Operations & inventory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notes -->
+        <div class="notes">
+            <div class="notes-title">🔍 Design Notes</div>
+            <ul>
+                <li><strong>Traffic Flow:</strong> Entrance leads directly to ordering counter, with clear path to customization bar</li>
+                <li><strong>Efficiency:</strong> Prep area adjacent to customization bar for quick restocking</li>
+                <li><strong>Customer Experience:</strong> Open layout allows customers to see the customization process</li>
+                <li><strong>Technology Integration:</strong> Multiple order points (counter, mobile, kiosk) to reduce wait times</li>
+                <li><strong>Seating Strategy:</strong> Mix of table and bar seating to accommodate different group sizes</li>
+                <li><strong>Accessibility:</strong> ADA-compliant with wide aisles and accessible counter sections</li>
+                <li><strong>Future Expansion:</strong> Modular design allows for easy equipment additions</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

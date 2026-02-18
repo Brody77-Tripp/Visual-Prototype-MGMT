@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sip & Mix - App Mockups</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 48px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+        
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .phone-mockup {
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .phone-notch {
+            background: #000;
+            height: 25px;
+            width: 150px;
+            margin: 0 auto 10px;
+            border-radius: 0 0 20px 20px;
+        }
+        
+        .phone-screen {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            min-height: 650px;
+        }
+        
+        .screen-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .screen-header h2 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .screen-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .screen-content {
+            padding: 20px;
+        }
+        
+        /* Home Screen Styles */
+        .home-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .home-banner h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .home-banner .points {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .home-banner .points-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .action-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .action-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        
+        /* Rewards Screen Styles */
+        .rewards-summary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .rewards-summary h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 60%;
+            border-radius: 10px;
+        }
+        
+        .progress-text {
+            font-size: 12px;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+        
+        .reward-card {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .reward-icon {
+            font-size: 40px;
+            width: 60px;
+            text-align: center;
+        }
+        
+        .reward-info {
+            flex: 1;
+        }
+        
+        .reward-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .reward-cost {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .reward-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .reward-btn.locked {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        /* Order Screen Styles */
+        .menu-category {
+            background: #ecf0f1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .menu-item {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .item-info h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .item-info p {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .customize-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        /* Customization Screen */
+        .drink-preview {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .drink-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+        }
+        
+        .drink-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .customization-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+        
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .option-btn {
+            background: white;
+            border: 2px solid #ecf0f1;
+            padding: 15px 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option-btn.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .add-to-cart {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        /* Cart Screen */
+        .cart-item {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+        }
+        
+        .cart-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .cart-item-price {
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .cart-item-details {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .qty-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .summary-row.total {
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 10px;
+            border-top: 2px solid #bdc3c7;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        
+        /* Account Screen */
+        .profile-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+        }
+        
+        .profile-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .profile-email {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .menu-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .menu-item-link {
+            padding: 18px 20px;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #2c3e50;
+            cursor: pointer;
+        }
+        
+        .menu-item-link:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item-link:hover {
+            background: #f8f9fa;
+        }
+        
+        .section-header {
+            font-size: 14px;
+            font-weight: bold;
+            color: #7f8c8d;
+            margin: 20px 0 10px 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Sip & Mix Mobile App</h1>
+        <p class="subtitle">Points & Rewards System + Pre-Order Functionality</p>
+        
+        <!-- Screen 1: Home/Dashboard -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Home Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>🥤 Sip & Mix</h2>
+                        <p>Welcome back, Sarah!</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="home-banner">
+                            <h3>Your Rewards</h3>
+                            <div class="points">325</div>
+                            <div class="points-label">Points Available</div>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <div class="action-btn">
+                                <div class="action-icon">🛒</div>
+                                <div>Order Now</div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon">🎁</div>
+                                <div>Rewards</div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon">📍</div>
+                                <div>Location</div>
+                            </div>
+                            <div class="action-btn">
+                                <div class="action-icon">⏰</div>
+                                <div>Order History</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <h3 style="color: #2c3e50; margin-bottom: 15px; font-size: 18px;">🔥 Popular Drinks</h3>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Tropical Blast</h4>
+                                    <p>Pineapple + Coconut + Lime</p>
+                                </div>
+                                <div class="item-price">$3.99</div>
+                            </div>
+                            <div class="menu-item">
+                                <div class="item-info">
+                                    <h4>Cherry Berry Fizz</h4>
+                                    <p>Cherry + Strawberry + Sprite</p>
+                                </div>
+                                <div class="item-price">$3.49</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 2: Rewards -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Rewards Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>🎁 Rewards</h2>
+                        <p>Earn points with every purchase</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="rewards-summary">
+                            <h3>Your Points</h3>
+                            <div style="font-size: 36px; font-weight: bold; margin: 10px 0;">325 Points</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="progress-text">75 points until next reward!</div>
+                        </div>
+                        
+                        <h3 style="color: #2c3e50; margin-bottom: 15px; font-size: 18px;">Available Rewards</h3>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">🥤</div>
+                            <div class="reward-info">
+                                <div class="reward-title">Free Small Drink</div>
+                                <div class="reward-cost">100 Points</div>
+                            </div>
+                            <button class="reward-btn">Redeem</button>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">🍪</div>
+                            <div class="reward-info">
+                                <div class="reward-title">Free Cookie</div>
+                                <div class="reward-cost">150 Points</div>
+                            </div>
+                            <button class="reward-btn">Redeem</button>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">🎉</div>
+                            <div class="reward-info">
+                                <div class="reward-title">Free Large Drink</div>
+                                <div class="reward-cost">200 Points</div>
+                            </div>
+                            <button class="reward-btn">Redeem</button>
+                        </div>
+                        
+                        <div class="reward-card">
+                            <div class="reward-icon">⭐</div>
+                            <div class="reward-info">
+                                <div class="reward-title">$5 Off Order</div>
+                                <div class="reward-cost">400 Points</div>
+                            </div>
+                            <button class="reward-btn locked">Locked</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 3: Order Menu -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Order Menu Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>🛒 Order Now</h2>
+                        <p>Build your perfect drink</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="menu-category">🥤 Signature Drinks</div>
+                        
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Tropical Blast</h4>
+                                <p>Pineapple + Coconut + Lime</p>
+                            </div>
+                            <div class="item-price">$3.99</div>
+                        </div>
+                        <button class="customize-btn">Customize & Add to Cart</button>
+                        
+                        <div class="menu-item" style="margin-top: 15px;">
+                            <div class="item-info">
+                                <h4>Cherry Berry Fizz</h4>
+                                <p>Cherry + Strawberry + Sprite</p>
+                            </div>
+                            <div class="item-price">$3.49</div>
+                        </div>
+                        <button class="customize-btn">Customize & Add to Cart</button>
+                        
+                        <div class="menu-category" style="margin-top: 20px;">✨ Build Your Own</div>
+                        
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <h4>Custom Creation</h4>
+                                <p>Choose base, flavors & toppings</p>
+                            </div>
+                            <div class="item-price">$2.99+</div>
+                        </div>
+                        <button class="customize-btn">Start Customizing</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 4: Customization -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Drink Customization Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>✨ Customize</h2>
+                        <p>Make it your own</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="drink-preview">
+                            <div class="drink-icon">🥤</div>
+                            <div class="drink-name">Your Custom Drink</div>
+                            <div style="font-size: 24px; font-weight: bold;">$3.49</div>
+                        </div>
+                        
+                        <div class="customization-section">
+                            <div class="section-title">Size</div>
+                            <div class="option-grid">
+                                <div class="option-btn">Small<br>$2.99</div>
+                                <div class="option-btn selected">Medium<br>$3.49</div>
+                                <div class="option-btn">Large<br>$3.99</div>
+                            </div>
+                        </div>
+                        
+                        <div class="customization-section">
+                            <div class="section-title">Base</div>
+                            <div class="option-grid">
+                                <div class="option-btn selected">Sprite</div>
+                                <div class="option-btn">Coke</div>
+                                <div class="option-btn">Dr Pepper</div>
+                                <div class="option-btn">Root Beer</div>
+                                <div class="option-btn">Lemonade</div>
+                                <div class="option-btn">Iced Tea</div>
+                            </div>
+                        </div>
+                        
+                        <div class="customization-section">
+                            <div class="section-title">Flavors (Select up to 3)</div>
+                            <div class="option-grid">
+                                <div class="option-btn selected">Cherry</div>
+                                <div class="option-btn selected">Vanilla</div>
+                                <div class="option-btn">Strawberry</div>
+                                <div class="option-btn">Mango</div>
+                                <div class="option-btn">Coconut</div>
+                                <div class="option-btn">Peach</div>
+                            </div>
+                        </div>
+                        
+                        <button class="add-to-cart">Add to Cart - $3.49</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 5: Cart & Checkout -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Cart & Checkout Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>🛒 Your Cart</h2>
+                        <p>2 items</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="cart-item">
+                            <div class="cart-item-header">
+                                <div class="cart-item-name">Custom Drink</div>
+                                <div class="cart-item-price">$3.49</div>
+                            </div>
+                            <div class="cart-item-details">
+                                Medium • Sprite • Cherry • Vanilla
+                            </div>
+                            <div class="quantity-control">
+                                <button class="qty-btn">-</button>
+                                <span style="font-weight: bold;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-item">
+                            <div class="cart-item-header">
+                                <div class="cart-item-name">Tropical Blast</div>
+                                <div class="cart-item-price">$3.99</div>
+                            </div>
+                            <div class="cart-item-details">
+                                Large • Signature Recipe
+                            </div>
+                            <div class="quantity-control">
+                                <button class="qty-btn">-</button>
+                                <span style="font-weight: bold;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-summary">
+                            <div class="summary-row">
+                                <span>Subtotal</span>
+                                <span>$7.48</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax</span>
+                                <span>$0.67</span>
+                            </div>
+                            <div class="summary-row">
+                                <span style="color: #2ecc71;">Points Earned</span>
+                                <span style="color: #2ecc71;">+75 pts</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total</span>
+                                <span>$8.15</span>
+                            </div>
+                        </div>
+                        
+                        <button class="checkout-btn">Place Order</button>
+                        
+                        <div style="text-align: center; margin-top: 15px; color: #7f8c8d; font-size: 13px;">
+                            📍 Pick up at: Tulsa Location<br>
+                            ⏰ Ready in: 10-15 minutes
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Screen 6: Account/Profile -->
+        <h2 style="text-align: center; color: #2c3e50; margin: 40px 0 20px;">Account Screen</h2>
+        <div class="mockup-grid">
+            <div class="phone-mockup">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                    <div class="screen-header">
+                        <h2>👤 Account</h2>
+                        <p>Manage your profile</p>
+                    </div>
+                    <div class="screen-content">
+                        <div class="profile-section">
+                            <div class="profile-avatar">👤</div>
+                            <div class="profile-name">Sarah Johnson</div>
+                            <div class="profile-email">sarah.j@email.com</div>
+                        </div>
+                        
+                        <div class="section-header">REWARDS</div>
+                        <div class="menu-list">
+                            <div class="menu-item-link">
+                                <span>💎 Points Balance: 325</span>
+                                <span>→</span>
+                            </div>
+                            <div class="menu-item-link">
+                                <span>🎁 Available Rewards</span>
+                                <span>→</span>
+                            </div>
+                            <div class="menu-item-link">
+                                <span>⭐ Refer a Friend</span>
+                                <span>→</span>
+                            </div>
+                        </div>
+                        
+                        <div class="section-header">ACCOUNT</div>
+                        <div class="menu-list">
+                            <div class="menu-item-link">
+                                <span>⏰ Order History</span>
+                                <span>→</span>
+                            </div>
+                            <div class="menu-item-link">
+                                <span>💳 Payment Methods</span>
+                                <span>→</span>
+                            </div>
+                            <div class="menu-item-link">
+                                <span>📍 Saved Locations</span>
+                                <span>→</span>
+                            </div>
+                            <div class="menu-item-link">
+                                <span>⚙️ Settings</span>
+                                <span>→</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
