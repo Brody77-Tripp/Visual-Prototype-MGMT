@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SipCraft — Custom Drink Bar | Visual Prototypes</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #667eea;
+      --purple-dark: #5563c1;
+      --blue:   #3498db;
+      --red:    #e74c3c;
+      --green:  #2ecc71;
+      --yellow: #f39c12;
+      --teal:   #1abc9c;
+      --bg:     #f0f2f5;
+      --card:   #ffffff;
+      --text:   #2d3748;
+      --muted:  #718096;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── Hero ─── */
+    .hero {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 60%, var(--teal) 100%);
+      color: #fff;
+      padding: 80px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-icon {
+      font-size: 72px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      position: relative;
+    }
+    .hero h1 span { color: #ffe066; }
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      opacity: .9;
+      margin-top: 12px;
+      position: relative;
+    }
+    .hero .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      background: rgba(255,255,255,.18);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: .9rem;
+      position: relative;
+    }
+
+    /* ─── Concept Band ─── */
+    .concept-band {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0;
+      background: var(--text);
+      color: #fff;
+    }
+    .concept-band .item {
+      flex: 1 1 180px;
+      padding: 20px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,.1);
+    }
+    .concept-band .item:last-child { border-right: none; }
+    .concept-band .item .num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffe066;
+    }
+    .concept-band .item .lbl {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      opacity: .7;
+      margin-top: 4px;
+    }
+
+    /* ─── Main Grid ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+      transition: transform .2s, box-shadow .2s;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,.14); }
+
+    .card-banner {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+    }
+    .card-banner.purple { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .card-banner.blue   { background: linear-gradient(135deg, #3498db, #1abc9c); }
+    .card-banner.orange { background: linear-gradient(135deg, #f39c12, #e74c3c); }
+    .card-banner.green  { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+    .card-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+    .card-body h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
+    .card-body p  { font-size: .88rem; color: var(--muted); line-height: 1.6; flex: 1; }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .tag {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--muted);
+    }
+    .tag.purple { background: #ede9fe; color: #7c3aed; }
+    .tag.blue   { background: #dbeafe; color: #1d4ed8; }
+    .tag.green  { background: #d1fae5; color: #065f46; }
+    .tag.orange { background: #fef3c7; color: #92400e; }
+
+    .card-footer {
+      padding: 12px 22px;
+      border-top: 1px solid #f0f0f0;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ─── About Section ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    @media(max-width:640px){ .about-grid { grid-template-columns: 1fr; } }
+
+    .about-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    .about-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .about-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .about-card ul li {
+      font-size: .88rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .about-card ul li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ─── Colors ─── */
+    .palette {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .swatch {
+      flex: 1 1 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+    .swatch .color { height: 72px; }
+    .swatch .info { background: #fff; padding: 10px 12px; }
+    .swatch .info .name { font-weight: 700; font-size: .82rem; }
+    .swatch .info .hex  { font-size: .75rem; color: var(--muted); font-family: monospace; }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: .82rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-icon">🥤</div>
+  <h1>Sip<span>Craft</span></h1>
+  <p class="tagline">Your custom drink, crafted your way — every single time.</p>
+  <span class="location">📍 Tulsa, Oklahoma · Near University of Tulsa</span>
+</header>
+
+<!-- ═══ STATS BAND ═══ -->
+<div class="concept-band">
+  <div class="item"><div class="num">1,700</div><div class="lbl">Square Feet</div></div>
+  <div class="item"><div class="num">50+</div><div class="lbl">Drink Combos</div></div>
+  <div class="item"><div class="num">$2–$6</div><div class="lbl">Price Range</div></div>
+  <div class="item"><div class="num">10 pts</div><div class="lbl">Per $1 Spent</div></div>
+  <div class="item"><div class="num">6</div><div class="lbl">Functional Zones</div></div>
+</div>
+
+<!-- ═══ MAIN ═══ -->
+<main class="container">
+
+  <p class="section-title">📁 Prototype Deliverables</p>
+
+  <div class="cards">
+
+    <!-- Mood Board -->
+    <a class="card" href="moodboard/moodboard.html">
+      <div class="card-banner purple">🎨</div>
+      <div class="card-body">
+        <h2>Mood Board</h2>
+        <p>Brand identity system with a 6-color palette, typography specs, design principles, and target audience segmentation for SipCraft.</p>
+        <div class="card-tags">
+          <span class="tag purple">Brand Identity</span>
+          <span class="tag blue">Typography</span>
+          <span class="tag green">Color Palette</span>
+        </div>
+      </div>
+      <div class="card-footer">View Mood Board →</div>
+    </a>
+
+    <!-- Floor Plan -->
+    <a class="card" href="blueprint/floor-plan.html">
+      <div class="card-banner blue">🏗️</div>
+      <div class="card-body">
+        <h2>Floor Plan Blueprint</h2>
+        <p>Detailed 1,700 sqft layout across 6 functional zones — entrance, order stations, prep area, seating, storage, and restrooms.</p>
+        <div class="card-tags">
+          <span class="tag blue">1,700 sqft</span>
+          <span class="tag orange">6 Zones</span>
+          <span class="tag green">Traffic Flow</span>
+        </div>
+      </div>
+      <div class="card-footer">View Floor Plan →</div>
+    </a>
+
+    <!-- App Mockups -->
+    <a class="card" href="app-mockups/app-screens.html">
+      <div class="card-banner orange">📱</div>
+      <div class="card-body">
+        <h2>Mobile App Mockups</h2>
+        <p>Six interactive screen designs: home dashboard, loyalty points tracker, drink customizer, pre-order cart, checkout, and order confirmation.</p>
+        <div class="card-tags">
+          <span class="tag purple">Rewards</span>
+          <span class="tag orange">Pre-Order</span>
+          <span class="tag blue">Checkout</span>
+        </div>
+      </div>
+      <div class="card-footer">View App Screens →</div>
+    </a>
+
+    <!-- Business Details -->
+    <a class="card" href="assets/business-details.md">
+      <div class="card-banner green">📋</div>
+      <div class="card-body">
+        <h2>Business Details</h2>
+        <p>Complete specifications including full menu, pricing tiers, financial projections, operational model, and competitive analysis vs. Sonic and Swig.</p>
+        <div class="card-tags">
+          <span class="tag green">Menu</span>
+          <span class="tag orange">Financials</span>
+          <span class="tag blue">Operations</span>
+        </div>
+      </div>
+      <div class="card-footer">View Business Docs →</div>
+    </a>
+
+  </div>
+
+  <!-- ─── About ─── -->
+  <p class="section-title">🏪 About SipCraft</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>🎯 The Concept</h3>
+      <ul>
+        <li>Fully customizable sodas, energy drinks, lemonades, and teas</li>
+        <li>Low-cost pricing similar to Sonic and Swig ($2–$6 range)</li>
+        <li>1,700 sqft located in a multi-purpose building near UT</li>
+        <li>Adjacent to apartments, nail salon, ice cream shop &amp; barber shop</li>
+        <li>Across the street from a popular food hall for foot traffic synergy</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>📲 Loyalty App Features</h3>
+      <ul>
+        <li>Earn 10 points for every $1 spent</li>
+        <li>Tiered rewards: Bronze → Silver → Gold → Platinum</li>
+        <li>Pre-order ahead — skip the line entirely</li>
+        <li>Real-time cart with points calculation at checkout</li>
+        <li>Push notifications for daily specials and seasonal drinks</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>🏗️ Space Allocation</h3>
+      <ul>
+        <li>Entrance &amp; Waiting Area — 200 sqft</li>
+        <li>Order Stations (3 lanes) — 320 sqft</li>
+        <li>Drink Prep &amp; Production — 400 sqft</li>
+        <li>Seating &amp; Lounge Area — 480 sqft</li>
+        <li>Storage &amp; Inventory — 200 sqft</li>
+        <li>Restrooms — 100 sqft</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>🎨 Brand Palette</h3>
+      <ul>
+        <li>Primary Purple #667eea — brand identity &amp; CTAs</li>
+        <li>Sky Blue #3498db — accents &amp; secondary actions</li>
+        <li>Coral Red #e74c3c — alerts, specials &amp; urgency</li>
+        <li>Mint Green #2ecc71 — success, rewards &amp; health</li>
+        <li>Amber #f39c12 — warmth, loyalty tiers</li>
+        <li>Teal #1abc9c — freshness &amp; refreshment</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ─── Color Palette Preview ─── -->
+  <p class="section-title">🎨 Brand Color Palette</p>
+  <div class="palette">
+    <div class="swatch">
+      <div class="color" style="background:#667eea;"></div>
+      <div class="info"><div class="name">Primary Purple</div><div class="hex">#667eea</div></div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#3498db;"></div>
+      <div class="info"><div class="name">Sky Blue</div><div class="hex">#3498db</div></div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#e74c3c;"></div>
+      <div class="info"><div class="name">Coral Red</div><div class="hex">#e74c3c</div></div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#2ecc71;"></div>
+      <div class="info"><div class="name">Mint Green</div><div class="hex">#2ecc71</div></div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#f39c12;"></div>
+      <div class="info"><div class="name">Amber</div><div class="hex">#f39c12</div></div>
+    </div>
+    <div class="swatch">
+      <div class="color" style="background:#1abc9c;"></div>
+      <div class="info"><div class="name">Teal</div><div class="hex">#1abc9c</div></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>SipCraft Custom Drink Bar</strong> · Visual Prototype · University of Tulsa Management Class Project · Tulsa, Oklahoma
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SipCraft — Mood Board &amp; Brand Identity</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #667eea;
+      --purple2: #764ba2;
+      --blue:   #3498db;
+      --red:    #e74c3c;
+      --green:  #2ecc71;
+      --amber:  #f39c12;
+      --teal:   #1abc9c;
+      --dark:   #2d3748;
+      --muted:  #718096;
+      --bg:     #f7f8fc;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--dark);
+      display: flex;
+      align-items: center;
+      padding: 14px 32px;
+      gap: 16px;
+    }
+    nav a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: .85rem;
+    }
+    nav a:hover { color: #fff; }
+    nav .sep { color: rgba(255,255,255,.3); }
+    nav .brand { color: #fff; font-weight: 700; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple2) 50%, var(--blue) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 72px 24px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0; right: 0;
+      height: 48px;
+      background: var(--bg);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -1px; }
+    .hero p  { font-size: 1.1rem; opacity: .85; margin-top: 10px; }
+    .hero .pill {
+      display: inline-block;
+      margin-top: 18px;
+      background: rgba(255,255,255,.2);
+      padding: 5px 18px;
+      border-radius: 30px;
+      font-size: .82rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* ── LAYOUT ── */
+    .page { max-width: 1100px; margin: 0 auto; padding: 56px 24px; }
+
+    .section { margin-bottom: 64px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-head .icon {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+    .section-head p {
+      font-size: .85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── COLOR PALETTE ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    }
+    .swatch .color-block { height: 110px; position: relative; }
+    .swatch .color-block .use-tag {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      background: rgba(0,0,0,.35);
+      color: #fff;
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .swatch .swatch-info {
+      background: #fff;
+      padding: 12px 14px;
+    }
+    .swatch .swatch-name { font-weight: 700; font-size: .88rem; }
+    .swatch .swatch-hex  { font-family: monospace; font-size: .78rem; color: var(--muted); }
+    .swatch .swatch-desc { font-size: .75rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* ── TYPOGRAPHY ── */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media(max-width: 600px) { .type-grid { grid-template-columns: 1fr; } }
+    .type-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .type-label {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .font-display {
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .font-body   { font-size: 1rem; line-height: 1.7; color: var(--dark); }
+    .font-accent { font-size: .9rem; font-style: italic; color: var(--muted); line-height: 1.6; }
+    .font-ui     { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--purple); }
+    .type-scale {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .type-scale .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .type-scale .row .sp { font-size: .72rem; color: var(--muted); }
+
+    /* ── DESIGN PRINCIPLES ── */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+    .principle-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      border-top: 4px solid transparent;
+    }
+    .principle-card .p-icon { font-size: 28px; margin-bottom: 12px; }
+    .principle-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .principle-card p  { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── TARGET AUDIENCE ── */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .audience-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audience-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .audience-card h3 { font-size: 1rem; font-weight: 700; }
+    .audience-card .age { font-size: .78rem; color: var(--muted); }
+    .audience-card .traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .trait {
+      font-size: .72rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .audience-card p { font-size: .82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── IMAGERY / AESTHETIC ── */
+    .aesthetic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media(max-width: 600px){ .aesthetic-grid { grid-template-columns: 1fr 1fr; } }
+    .aesthetic-tile {
+      border-radius: 14px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 36px;
+      color: rgba(255,255,255,.9);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    .aesthetic-tile .tile-label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      opacity: .9;
+      font-weight: 600;
+    }
+
+    /* ── LOGO CONCEPT ── */
+    .logo-section {
+      background: #fff;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      align-items: center;
+    }
+    .logo-mark {
+      width: 120px; height: 120px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 32px rgba(102,126,234,.35);
+    }
+    .logo-text-wrap { flex: 1; min-width: 220px; }
+    .logo-text-wrap .wordmark {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo-text-wrap .wordmark span { color: var(--teal); -webkit-text-fill-color: var(--teal); }
+    .logo-text-wrap .slogan {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: .03em;
+    }
+    .logo-variants {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .logo-variant {
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: .85rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 28px;
+      font-size: .8rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <span class="sep">/</span>
+  <span class="brand">🎨 Mood Board</span>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <h1>🎨 SipCraft Brand Identity</h1>
+  <p>Mood Board &amp; Visual Design System</p>
+  <span class="pill">Brand · Typography · Palette · Audience</span>
+</header>
+
+<main class="page">
+
+  <!-- ═══ COLOR PALETTE ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#ede9fe;">🎨</div>
+      <div>
+        <h2>Brand Color Palette</h2>
+        <p>6-color system that conveys freshness, energy, and approachability</p>
+      </div>
+    </div>
+    <div class="palette-grid">
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+          <span class="use-tag">Primary</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Primary Purple</div>
+          <div class="swatch-hex">#667eea</div>
+          <div class="swatch-desc">Brand identity, CTAs, headings, logo mark</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#3498db,#2980b9);">
+          <span class="use-tag">Secondary</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Sky Blue</div>
+          <div class="swatch-hex">#3498db</div>
+          <div class="swatch-desc">Accents, links, secondary buttons, info states</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#e74c3c,#c0392b);">
+          <span class="use-tag">Accent</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Coral Red</div>
+          <div class="swatch-hex">#e74c3c</div>
+          <div class="swatch-desc">Promotions, urgency banners, daily specials</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#2ecc71,#27ae60);">
+          <span class="use-tag">Success</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Mint Green</div>
+          <div class="swatch-hex">#2ecc71</div>
+          <div class="swatch-desc">Rewards, success states, points earned, health</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#f39c12,#e67e22);">
+          <span class="use-tag">Warmth</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Amber</div>
+          <div class="swatch-hex">#f39c12</div>
+          <div class="swatch-desc">Loyalty tiers, premium drinks, warm tones</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="color-block" style="background:linear-gradient(135deg,#1abc9c,#16a085);">
+          <span class="use-tag">Fresh</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">Teal</div>
+          <div class="swatch-hex">#1abc9c</div>
+          <div class="swatch-desc">Freshness, refreshment, secondary accents</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ LOGO CONCEPT ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#dbeafe;">✏️</div>
+      <div>
+        <h2>Logo &amp; Wordmark</h2>
+        <p>Concept logo system with primary mark, wordmark, and usage variants</p>
+      </div>
+    </div>
+    <div class="logo-section">
+      <div class="logo-mark">🥤</div>
+      <div class="logo-text-wrap">
+        <div class="wordmark">Sip<span>Craft</span></div>
+        <div class="slogan">Your drink. Your way. Every time.</div>
+        <div class="logo-variants">
+          <div class="logo-variant" style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;">
+            🥤 SipCraft<br><span style="font-size:.7rem;opacity:.8;font-weight:400;">Primary on Dark</span>
+          </div>
+          <div class="logo-variant" style="background:#fff;color:#667eea;border:2px solid #e8e8e8;">
+            🥤 SipCraft<br><span style="font-size:.7rem;color:#718096;font-weight:400;">Primary on Light</span>
+          </div>
+          <div class="logo-variant" style="background:#2d3748;color:#fff;">
+            🥤 SipCraft<br><span style="font-size:.7rem;opacity:.6;font-weight:400;">Dark Background</span>
+          </div>
+          <div class="logo-variant" style="background:linear-gradient(135deg,#2ecc71,#1abc9c);color:#fff;">
+            🥤 SC<br><span style="font-size:.7rem;opacity:.8;font-weight:400;">Icon Only</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TYPOGRAPHY ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#d1fae5;">🔤</div>
+      <div>
+        <h2>Typography System</h2>
+        <p>Font roles, scale, and usage guidelines across all touchpoints</p>
+      </div>
+    </div>
+    <div class="type-grid">
+
+      <div class="type-card">
+        <div class="type-label">Display / Headlines</div>
+        <div class="font-display">Craft your perfect sip.</div>
+        <div class="type-scale" style="margin-top:16px;">
+          <div class="row">
+            <span style="font-size:2rem;font-weight:900;line-height:1;">Aa</span>
+            <span class="sp">32px · Weight 900</span>
+          </div>
+          <div class="row">
+            <span style="font-size:1.5rem;font-weight:800;line-height:1;">Aa</span>
+            <span class="sp">24px · Weight 800</span>
+          </div>
+          <div class="row">
+            <span style="font-size:1.25rem;font-weight:700;line-height:1;">Aa</span>
+            <span class="sp">20px · Weight 700</span>
+          </div>
+        </div>
+        <div style="margin-top:14px;font-size:.78rem;color:var(--muted);">
+          <strong>Font:</strong> Segoe UI / System-UI · Use for all marketing headlines
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-label">Body Copy</div>
+        <div class="font-body">
+          SipCraft is your neighborhood custom drink destination near the University of Tulsa.
+          Pick your base, add your flavor, and make it yours — every visit.
+        </div>
+        <div style="margin-top:12px;font-size:.78rem;color:var(--muted);">
+          <strong>16px · Weight 400 · Line Height 1.7</strong>
+        </div>
+        <div class="type-label" style="margin-top:20px;">Accent / Pull Quote</div>
+        <div class="font-accent">"The best drink is the one you designed yourself."</div>
+        <div style="margin-top:8px;font-size:.78rem;color:var(--muted);">
+          <strong>Italic · 16px · Weight 400</strong>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-label">UI Labels</div>
+        <div class="font-ui">Add to Cart · Redeem Points · Pre-Order Now</div>
+        <div style="margin-top:8px;font-size:.78rem;color:var(--muted);">
+          Uppercase · 600 weight · 0.1em letter-spacing
+        </div>
+        <div class="type-label" style="margin-top:20px;">Button Hierarchy</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+          <button style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:default;">Pre-Order</button>
+          <button style="background:#3498db;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:default;">Add to Cart</button>
+          <button style="background:#fff;color:#667eea;border:2px solid #667eea;padding:9px 18px;border-radius:8px;font-size:.85rem;font-weight:700;cursor:default;">Learn More</button>
+        </div>
+      </div>
+
+      <div class="type-card">
+        <div class="type-label">Pricing Display</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);border-radius:8px;">
+            <span style="font-size:.9rem;font-weight:600;">Classic Cola Remix</span>
+            <span style="font-size:1.1rem;font-weight:900;color:var(--purple);">$2.99</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);border-radius:8px;">
+            <span style="font-size:.9rem;font-weight:600;">Energy Fruit Burst</span>
+            <span style="font-size:1.1rem;font-weight:900;color:var(--purple);">$4.49</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg);border-radius:8px;">
+            <span style="font-size:.9rem;font-weight:600;">Premium Craft Lemonade</span>
+            <span style="font-size:1.1rem;font-weight:900;color:var(--purple);">$5.99</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ DESIGN PRINCIPLES ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#fef3c7;">⚡</div>
+      <div>
+        <h2>Design Principles</h2>
+        <p>Core values that drive every visual and UX decision at SipCraft</p>
+      </div>
+    </div>
+    <div class="principles-grid">
+
+      <div class="principle-card" style="border-top-color:#667eea;">
+        <div class="p-icon">🎯</div>
+        <h3>Clarity First</h3>
+        <p>Every screen, sign, and menu item should be immediately scannable. Customers should be able to order in under 60 seconds.</p>
+      </div>
+
+      <div class="principle-card" style="border-top-color:#3498db;">
+        <div class="p-icon">🎨</div>
+        <h3>Playful Energy</h3>
+        <p>Vibrant gradients and bold typography convey the fun, youthful energy of a custom drink experience without feeling cluttered.</p>
+      </div>
+
+      <div class="principle-card" style="border-top-color:#2ecc71;">
+        <div class="p-icon">🤝</div>
+        <h3>Approachable &amp; Welcoming</h3>
+        <p>Friendly language, rounded shapes, and a warm color story make every customer feel at home regardless of age or background.</p>
+      </div>
+
+      <div class="principle-card" style="border-top-color:#f39c12;">
+        <div class="p-icon">⚡</div>
+        <h3>Speed &amp; Efficiency</h3>
+        <p>Visual hierarchy is optimized for fast scanning. The most popular choices surface first; customization is one tap away.</p>
+      </div>
+
+      <div class="principle-card" style="border-top-color:#e74c3c;">
+        <div class="p-icon">🏆</div>
+        <h3>Reward the Loyal</h3>
+        <p>Points, badges, and tier progress are always visible. We celebrate customers who keep coming back with prominent recognition.</p>
+      </div>
+
+      <div class="principle-card" style="border-top-color:#1abc9c;">
+        <div class="p-icon">📱</div>
+        <h3>Mobile-First</h3>
+        <p>All designs begin at 375px width and scale up. Touch targets are at least 44×44px. Key actions are thumb-reachable.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ TARGET AUDIENCE ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#fce7f3;">👥</div>
+      <div>
+        <h2>Target Audience Segmentation</h2>
+        <p>Three primary personas that represent SipCraft's core customer base</p>
+      </div>
+    </div>
+    <div class="audience-grid">
+
+      <div class="audience-card">
+        <div class="audience-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);">🎓</div>
+        <h3>The College Student</h3>
+        <div class="age">Ages 18–24 · Primary Segment (45%)</div>
+        <div class="traits">
+          <span class="trait" style="background:#ede9fe;color:#7c3aed;">Budget-Conscious</span>
+          <span class="trait" style="background:#dbeafe;color:#1d4ed8;">Tech-Savvy</span>
+          <span class="trait" style="background:#d1fae5;color:#065f46;">Social</span>
+        </div>
+        <p>University of Tulsa students seeking affordable, customizable drinks between classes. Heavy app users who share on social media and drive word-of-mouth growth.</p>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-avatar" style="background:linear-gradient(135deg,#f39c12,#e74c3c);">💼</div>
+        <h3>The Young Professional</h3>
+        <div class="age">Ages 25–35 · Secondary Segment (35%)</div>
+        <div class="traits">
+          <span class="trait" style="background:#fef3c7;color:#92400e;">Convenience</span>
+          <span class="trait" style="background:#fce7f3;color:#9d174d;">Loyalty-Driven</span>
+          <span class="trait" style="background:#d1fae5;color:#065f46;">Pre-Order</span>
+        </div>
+        <p>Building residents and nearby office workers who pre-order ahead, redeem rewards regularly, and value fast pickup. Key to repeat business revenue.</p>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-avatar" style="background:linear-gradient(135deg,#2ecc71,#1abc9c);">👨‍👩‍👧</div>
+        <h3>The Family &amp; Local</h3>
+        <div class="age">Ages 28–45 · Growth Segment (20%)</div>
+        <div class="traits">
+          <span class="trait" style="background:#d1fae5;color:#065f46;">Family-Friendly</span>
+          <span class="trait" style="background:#dbeafe;color:#1d4ed8;">Community</span>
+          <span class="trait" style="background:#fef3c7;color:#92400e;">Weekends</span>
+        </div>
+        <p>Families visiting the food hall across the street who add a SipCraft stop to their outing. Respond well to seasonal promotions and family-sized deals.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ AESTHETIC IMAGERY ═══ -->
+  <section class="section">
+    <div class="section-head">
+      <div class="icon" style="background:#ede9fe;">🖼️</div>
+      <div>
+        <h2>Visual Aesthetic &amp; Inspiration Tiles</h2>
+        <p>Mood imagery direction for photography, signage, and in-store visuals</p>
+      </div>
+    </div>
+    <div class="aesthetic-grid">
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+        🥤<span class="tile-label">Craft Beverages</span>
+      </div>
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#3498db,#1abc9c);">
+        ✨<span class="tile-label">Fresh &amp; Vibrant</span>
+      </div>
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#f39c12,#e74c3c);">
+        🍊<span class="tile-label">Bold Flavors</span>
+      </div>
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#2ecc71,#27ae60);">
+        🌿<span class="tile-label">Natural Ingredients</span>
+      </div>
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#e74c3c,#f39c12);">
+        🎉<span class="tile-label">Celebration &amp; Fun</span>
+      </div>
+      <div class="aesthetic-tile" style="background:linear-gradient(135deg,#1abc9c,#3498db);">
+        🏙️<span class="tile-label">Urban Lifestyle</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>SipCraft Custom Drink Bar</strong> · Mood Board &amp; Brand Identity · University of Tulsa Management Class Project
+</footer>
+
+</body>
+</html>
