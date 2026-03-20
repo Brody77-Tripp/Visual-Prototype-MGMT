@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SipCraft — Mobile App Mockups</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #667eea;
+      --purple2: #764ba2;
+      --blue:   #3498db;
+      --red:    #e74c3c;
+      --green:  #2ecc71;
+      --amber:  #f39c12;
+      --teal:   #1abc9c;
+      --dark:   #2d3748;
+      --muted:  #718096;
+      --bg:     #f0f2f5;
+      --screen-bg: #f7f8fc;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+    }
+
+    nav {
+      background: var(--dark);
+      display: flex; align-items: center;
+      padding: 14px 32px; gap: 14px;
+    }
+    nav a   { color: rgba(255,255,255,.65); text-decoration: none; font-size: .85rem; }
+    nav a:hover { color: #fff; }
+    nav .sep    { color: rgba(255,255,255,.3); }
+    nav .brand  { color: #fff; font-weight: 700; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--purple) 0%, var(--purple2) 40%, var(--blue) 100%);
+      color: #fff;
+      padding: 64px 24px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 40px;
+      background: var(--bg);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; position: relative; }
+    .hero p  { font-size: 1rem; opacity: .85; margin-top: 10px; position: relative; }
+    .hero .badge {
+      display: inline-block; margin-top: 18px;
+      background: rgba(255,255,255,.18);
+      padding: 5px 18px; border-radius: 30px;
+      font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
+      position: relative;
+    }
+
+    .page { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+
+    .section-head { margin-bottom: 32px; }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 4px; }
+    .section-head p  { font-size: .85rem; color: var(--muted); }
+
+    /* ═══ PHONE GRID ═══ */
+    .phones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+
+    /* Phone shell */
+    .phone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .phone .screen-label {
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+    .phone-shell {
+      width: 260px;
+      background: #1a1a2e;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.05);
+      position: relative;
+    }
+    .phone-shell .notch {
+      width: 100px; height: 22px;
+      background: #0d0d1a;
+      border-radius: 0 0 16px 16px;
+      margin: 0 auto 6px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px;
+    }
+    .phone-shell .notch .cam {
+      width: 8px; height: 8px;
+      background: #333;
+      border-radius: 50%;
+      border: 1px solid #555;
+    }
+    .phone-screen {
+      background: var(--screen-bg);
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Status bar */
+    .status-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 16px;
+      font-size: 9px; font-weight: 700;
+      background: #fff;
+    }
+    /* App top bar */
+    .app-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      color: #fff;
+    }
+    .app-bar .title { font-size: .85rem; font-weight: 700; }
+    .app-bar .icon  { font-size: 16px; }
+
+    /* Screen content */
+    .screen-content { flex: 1; padding: 12px; overflow: hidden; }
+
+    /* Bottom nav bar */
+    .bottom-nav {
+      display: flex;
+      background: #fff;
+      border-top: 1px solid #eee;
+      padding: 8px 0 4px;
+    }
+    .bottom-nav .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 7px; font-weight: 600; color: var(--muted);
+    }
+    .bottom-nav .nav-item.active { color: var(--purple); }
+    .bottom-nav .nav-item .nav-icon { font-size: 16px; }
+
+    /* ── SCREEN 1: Home Dashboard ── */
+    .s1-hero {
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      margin: -12px -12px 12px;
+      padding: 16px 14px;
+      color: #fff;
+    }
+    .s1-hero .greeting { font-size: .7rem; opacity: .8; }
+    .s1-hero .name     { font-size: 1rem; font-weight: 800; }
+    .s1-hero .pts-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,.2);
+      padding: 4px 10px; border-radius: 20px;
+      font-size: .7rem; font-weight: 700;
+      margin-top: 6px;
+    }
+    .s1-featured {
+      background: linear-gradient(135deg, #f39c12, #e74c3c);
+      border-radius: 12px; padding: 12px;
+      color: #fff; margin-bottom: 10px;
+    }
+    .s1-featured .feat-label { font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+    .s1-featured .feat-name  { font-size: .9rem; font-weight: 800; margin-top: 2px; }
+    .s1-featured .feat-price { font-size: .75rem; opacity: .9; margin-top: 2px; }
+    .s1-featured .feat-btn {
+      background: rgba(255,255,255,.25);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: .65rem; font-weight: 700;
+      margin-top: 8px; display: inline-block;
+    }
+    .s1-categories {
+      display: flex; gap: 7px; margin-bottom: 10px; overflow: hidden;
+    }
+    .cat-pill {
+      padding: 4px 10px; border-radius: 20px;
+      font-size: .65rem; font-weight: 700;
+      white-space: nowrap;
+    }
+    .s1-menu-row {
+      display: flex; justify-content: space-between;
+      align-items: center; padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .s1-menu-row:last-child { border-bottom: none; }
+    .s1-menu-row .item-info .name { font-size: .78rem; font-weight: 600; }
+    .s1-menu-row .item-info .sub  { font-size: .65rem; color: var(--muted); }
+    .s1-menu-row .item-right { display: flex; align-items: center; gap: 8px; }
+    .s1-menu-row .price  { font-size: .78rem; font-weight: 800; color: var(--purple); }
+    .s1-menu-row .add-btn {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--purple);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+    }
+
+    /* ── SCREEN 2: Points/Rewards ── */
+    .pts-card {
+      background: linear-gradient(135deg, var(--purple), var(--purple2));
+      border-radius: 14px; padding: 16px;
+      color: #fff; margin-bottom: 12px;
+      text-align: center;
+    }
+    .pts-card .big-pts { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .pts-card .pts-lbl { font-size: .7rem; opacity: .8; margin-top: 2px; }
+    .pts-card .tier-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,.2);
+      padding: 4px 12px; border-radius: 20px;
+      font-size: .65rem; font-weight: 700;
+      margin-top: 8px;
+    }
+    .tier-progress { margin-bottom: 12px; }
+    .tier-progress .tier-lbl { font-size: .7rem; font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .tier-track { background: #e2e8f0; border-radius: 8px; height: 8px; overflow: hidden; }
+    .tier-fill  { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--purple), var(--teal)); }
+    .rewards-list { display: flex; flex-direction: column; gap: 8px; }
+    .reward-item {
+      background: #fff; border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .reward-item .r-icon { font-size: 20px; }
+    .reward-item .r-info .r-name { font-size: .75rem; font-weight: 700; }
+    .reward-item .r-info .r-pts  { font-size: .65rem; color: var(--muted); }
+    .reward-item .r-btn {
+      margin-left: auto;
+      background: var(--purple);
+      color: #fff; border-radius: 8px;
+      padding: 3px 10px; font-size: .62rem; font-weight: 700;
+    }
+    .reward-item .r-btn.locked { background: #e2e8f0; color: var(--muted); }
+
+    /* ── SCREEN 3: Drink Customizer ── */
+    .customize-drink-preview {
+      background: linear-gradient(135deg, #3498db, #1abc9c);
+      border-radius: 14px; padding: 16px;
+      color: #fff; text-align: center; margin-bottom: 12px;
+    }
+    .customize-drink-preview .cup { font-size: 44px; margin-bottom: 6px; }
+    .customize-drink-preview .drink-name { font-size: .85rem; font-weight: 800; }
+    .customize-drink-preview .drink-pts  { font-size: .65rem; opacity: .85; margin-top: 4px; }
+    .option-group { margin-bottom: 10px; }
+    .option-group .og-label { font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+    .option-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+    .option-pill {
+      padding: 4px 10px; border-radius: 20px; font-size: .65rem; font-weight: 600;
+      background: #f0f2f5; color: var(--dark); border: 1.5px solid transparent;
+    }
+    .option-pill.selected { border-color: var(--purple); color: var(--purple); background: #ede9fe; }
+    .size-options { display: flex; gap: 6px; }
+    .size-opt {
+      flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px;
+      background: #f0f2f5; font-size: .65rem; font-weight: 700;
+    }
+    .size-opt.selected { background: #ede9fe; color: var(--purple); }
+    .size-opt .sz-oz  { font-size: .55rem; color: var(--muted); }
+    .size-opt .sz-pri { font-size: .72rem; font-weight: 800; color: var(--purple); margin-top: 2px; }
+    .add-to-cart-btn {
+      width: 100%; background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px; font-size: .8rem; font-weight: 700; margin-top: 8px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* ── SCREEN 4: Cart ── */
+    .cart-item {
+      background: #fff; border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    }
+    .cart-item .ci-icon { font-size: 22px; }
+    .cart-item .ci-info { flex: 1; }
+    .cart-item .ci-info .ci-name { font-size: .78rem; font-weight: 700; }
+    .cart-item .ci-info .ci-sub  { font-size: .62rem; color: var(--muted); line-height: 1.4; }
+    .cart-item .ci-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .cart-item .ci-price { font-size: .8rem; font-weight: 800; color: var(--purple); }
+    .qty-control { display: flex; align-items: center; gap: 5px; }
+    .qty-control button { width: 18px; height: 18px; border-radius: 4px; background: var(--bg); border: none; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .qty-control .qty { font-size: .72rem; font-weight: 700; }
+    .cart-summary {
+      background: #fff; border-radius: 12px; padding: 12px 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.07); margin-top: 10px;
+    }
+    .cart-summary .sum-row {
+      display: flex; justify-content: space-between;
+      font-size: .72rem; padding: 4px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .cart-summary .sum-row:last-child { border: none; font-weight: 800; font-size: .8rem; color: var(--purple); }
+    .cart-summary .pts-row {
+      display: flex; justify-content: space-between;
+      font-size: .68rem; color: var(--green); font-weight: 700; padding: 4px 0;
+    }
+    .checkout-btn {
+      width: 100%; background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px; font-size: .8rem; font-weight: 700; margin-top: 8px;
+    }
+
+    /* ── SCREEN 5: Checkout ── */
+    .checkout-header {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      margin: -12px -12px 12px;
+      padding: 14px 14px;
+      color: #fff;
+    }
+    .checkout-header .ch-label { font-size: .65rem; opacity: .8; }
+    .checkout-header .ch-total { font-size: 1.4rem; font-weight: 900; }
+    .payment-methods {
+      display: flex; gap: 6px; margin-bottom: 10px;
+    }
+    .pm-opt {
+      flex: 1; background: #fff; border-radius: 10px; padding: 10px 6px;
+      text-align: center; font-size: .68rem; font-weight: 600;
+      box-shadow: 0 1px 5px rgba(0,0,0,.07);
+      border: 2px solid transparent;
+    }
+    .pm-opt.selected { border-color: var(--purple); color: var(--purple); }
+    .pm-opt .pm-icon { font-size: 18px; margin-bottom: 3px; }
+    .field-group { margin-bottom: 10px; }
+    .field-group label { font-size: .65rem; font-weight: 700; color: var(--muted); display: block; margin-bottom: 4px; }
+    .field-group .faux-input {
+      background: #fff; border-radius: 8px; padding: 8px 10px;
+      font-size: .75rem; color: var(--dark);
+      box-shadow: 0 1px 4px rgba(0,0,0,.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .pts-redeem-row {
+      background: #fff; border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,.06); margin-bottom: 10px;
+    }
+    .pts-redeem-row .prl  { font-size: .72rem; font-weight: 700; }
+    .pts-redeem-row .prs  { font-size: .65rem; color: var(--muted); }
+    .toggle-pill {
+      width: 36px; height: 20px; border-radius: 20px; background: var(--green);
+      display: flex; align-items: center; padding: 2px 3px;
+    }
+    .toggle-pill .handle {
+      width: 16px; height: 16px; border-radius: 50%; background: #fff;
+      margin-left: auto;
+    }
+    .place-order-btn {
+      width: 100%; background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 11px; font-size: .82rem; font-weight: 700; margin-top: 4px;
+    }
+
+    /* ── SCREEN 6: Order Confirmation ── */
+    .confirm-screen {
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 16px 12px;
+    }
+    .confirm-screen .check-circle {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; color: #fff; margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(46,204,113,.35);
+    }
+    .confirm-screen .c-title { font-size: .95rem; font-weight: 800; margin-bottom: 4px; }
+    .confirm-screen .c-sub   { font-size: .72rem; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+    .order-details-card {
+      background: #fff; border-radius: 12px; padding: 12px 14px;
+      width: 100%; text-align: left; margin-bottom: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,.07);
+    }
+    .od-row {
+      display: flex; justify-content: space-between;
+      font-size: .7rem; padding: 4px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .od-row:last-child { border: none; }
+    .od-row .od-lbl  { color: var(--muted); }
+    .od-row .od-val  { font-weight: 700; }
+    .pts-earned-banner {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      border-radius: 12px; padding: 12px 16px;
+      color: #fff; width: 100%; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .pts-earned-banner .peb-icon { font-size: 24px; }
+    .pts-earned-banner .peb-pts  { font-size: 1.2rem; font-weight: 900; }
+    .pts-earned-banner .peb-lbl  { font-size: .65rem; opacity: .85; }
+    .track-order-btn {
+      width: 100%; background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff; border: none; border-radius: 10px;
+      padding: 10px; font-size: .78rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .back-home-btn {
+      width: 100%; background: #fff; color: var(--purple);
+      border: 2px solid var(--purple); border-radius: 10px;
+      padding: 9px; font-size: .78rem; font-weight: 700;
+    }
+
+    /* ── Features section ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .feat-card {
+      background: #fff; border-radius: 16px; padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      border-top: 4px solid transparent;
+    }
+    .feat-card .f-icon { font-size: 28px; margin-bottom: 12px; }
+    .feat-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .feat-card p  { font-size: .83rem; color: var(--muted); line-height: 1.6; }
+    .feat-card .f-tag {
+      display: inline-block; margin-top: 12px;
+      font-size: .68rem; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    }
+
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.5);
+      text-align: center; padding: 28px; font-size: .8rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html">🏠 Home</a>
+  <span class="sep">/</span>
+  <span class="brand">📱 App Mockups</span>
+</nav>
+
+<header class="hero">
+  <h1>📱 SipCraft Mobile App</h1>
+  <p>Points &amp; Rewards · Pre-Order · Cart &amp; Checkout</p>
+  <span class="badge">6 Screen Mockups · iOS &amp; Android Design</span>
+</header>
+
+<main class="page">
+
+  <div class="section-head">
+    <h2>All 6 App Screens</h2>
+    <p>Scroll right on smaller screens to view all mockups. Tap any element to explore the design.</p>
+  </div>
+
+  <div class="phones-grid">
+
+    <!-- ═══ SCREEN 1: HOME DASHBOARD ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 1 · Home Dashboard</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar">
+            <span>9:41</span><span>●●●●</span><span>🔋</span>
+          </div>
+          <div class="app-bar" style="background:linear-gradient(135deg,#667eea,#3498db);">
+            <span class="icon">☰</span>
+            <span class="title">🥤 SipCraft</span>
+            <span class="icon">🛒</span>
+          </div>
+          <div class="screen-content">
+            <div class="s1-hero">
+              <div class="greeting">Good afternoon,</div>
+              <div class="name">Alex! 👋</div>
+              <div class="pts-badge">⭐ 1,240 pts · Gold Tier</div>
+            </div>
+            <div class="s1-featured">
+              <div class="feat-label">🔥 Today's Special</div>
+              <div class="feat-name">Mango Sunrise Lemonade</div>
+              <div class="feat-price">$3.99 · Earn 39 pts</div>
+              <div class="feat-btn">Order Now →</div>
+            </div>
+            <div class="s1-categories">
+              <div class="cat-pill" style="background:#ede9fe;color:#7c3aed;">All</div>
+              <div class="cat-pill" style="background:#dbeafe;color:#1d4ed8;">Sodas</div>
+              <div class="cat-pill" style="background:#d1fae5;color:#065f46;">Lemonade</div>
+              <div class="cat-pill" style="background:#fef3c7;color:#92400e;">Energy</div>
+            </div>
+            <div class="s1-menu-row">
+              <div class="item-info">
+                <div class="name">Classic Cola Remix</div>
+                <div class="sub">Cherry + Vanilla + Lime</div>
+              </div>
+              <div class="item-right">
+                <span class="price">$2.99</span>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+            <div class="s1-menu-row">
+              <div class="item-info">
+                <div class="name">Ocean Blue Slush</div>
+                <div class="sub">Blue Raspberry + Coconut</div>
+              </div>
+              <div class="item-right">
+                <span class="price">$3.49</span>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+            <div class="s1-menu-row">
+              <div class="item-info">
+                <div class="name">Strawberry Lemonade</div>
+                <div class="sub">Fresh squeezed + strawberry</div>
+              </div>
+              <div class="item-right">
+                <span class="price">$3.99</span>
+                <div class="add-btn">+</div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item active"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN 2: REWARDS ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 2 · Points &amp; Rewards</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span><span>🔋</span></div>
+          <div class="app-bar" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+            <span class="icon">←</span>
+            <span class="title">⭐ My Rewards</span>
+            <span class="icon">ℹ️</span>
+          </div>
+          <div class="screen-content">
+            <div class="pts-card">
+              <div class="big-pts">1,240</div>
+              <div class="pts-lbl">Total Points Balance</div>
+              <div class="tier-badge">🥇 Gold Tier Member</div>
+            </div>
+            <div class="tier-progress">
+              <div class="tier-lbl">
+                <span>Gold (1,000 pts)</span>
+                <span>Platinum (2,500 pts) →</span>
+              </div>
+              <div class="tier-track">
+                <div class="tier-fill" style="width:49.6%;"></div>
+              </div>
+              <div style="font-size:.62rem;color:var(--muted);margin-top:4px;text-align:right;">1,260 pts to Platinum 🏆</div>
+            </div>
+            <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;">Redeem Rewards</div>
+            <div class="rewards-list">
+              <div class="reward-item">
+                <span class="r-icon">🥤</span>
+                <div class="r-info">
+                  <div class="r-name">Free Small Drink</div>
+                  <div class="r-pts">500 pts</div>
+                </div>
+                <div class="r-btn">Redeem</div>
+              </div>
+              <div class="reward-item">
+                <span class="r-icon">💰</span>
+                <div class="r-info">
+                  <div class="r-name">$1.00 Off Any Order</div>
+                  <div class="r-pts">750 pts</div>
+                </div>
+                <div class="r-btn">Redeem</div>
+              </div>
+              <div class="reward-item">
+                <span class="r-icon">🎉</span>
+                <div class="r-info">
+                  <div class="r-name">Free Large Drink</div>
+                  <div class="r-pts">1,000 pts</div>
+                </div>
+                <div class="r-btn">Redeem</div>
+              </div>
+              <div class="reward-item">
+                <span class="r-icon">🏆</span>
+                <div class="r-info">
+                  <div class="r-name">Platinum: Free Party Pack</div>
+                  <div class="r-pts">2,500 pts (Platinum only)</div>
+                </div>
+                <div class="r-btn locked">Locked</div>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item active"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN 3: DRINK CUSTOMIZER ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 3 · Drink Customizer</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span><span>🔋</span></div>
+          <div class="app-bar" style="background:linear-gradient(135deg,#3498db,#1abc9c);">
+            <span class="icon">←</span>
+            <span class="title">Customize Drink</span>
+            <span class="icon">❤️</span>
+          </div>
+          <div class="screen-content">
+            <div class="customize-drink-preview">
+              <div class="cup">🥤</div>
+              <div class="drink-name">Classic Cola Remix</div>
+              <div class="drink-pts">+30 pts · Base $2.99</div>
+            </div>
+            <div class="option-group">
+              <div class="og-label">Base</div>
+              <div class="option-pills">
+                <div class="option-pill selected">Cola</div>
+                <div class="option-pill">Sprite</div>
+                <div class="option-pill">Dr Pepper</div>
+                <div class="option-pill">Lemonade</div>
+              </div>
+            </div>
+            <div class="option-group">
+              <div class="og-label">Flavors (pick up to 3)</div>
+              <div class="option-pills">
+                <div class="option-pill selected">Cherry</div>
+                <div class="option-pill selected">Vanilla</div>
+                <div class="option-pill">Lime</div>
+                <div class="option-pill">Peach</div>
+                <div class="option-pill">Coconut</div>
+              </div>
+            </div>
+            <div class="option-group">
+              <div class="og-label">Add-ons</div>
+              <div class="option-pills">
+                <div class="option-pill selected">Extra Ice</div>
+                <div class="option-pill">Boba</div>
+                <div class="option-pill">Jelly</div>
+              </div>
+            </div>
+            <div class="option-group">
+              <div class="og-label">Size</div>
+              <div class="size-options">
+                <div class="size-opt"><div>SM</div><div class="sz-oz">16 oz</div><div class="sz-pri">$2.99</div></div>
+                <div class="size-opt selected"><div>MD</div><div class="sz-oz">24 oz</div><div class="sz-pri">$3.49</div></div>
+                <div class="size-opt"><div>LG</div><div class="sz-oz">32 oz</div><div class="sz-pri">$4.49</div></div>
+              </div>
+            </div>
+            <button class="add-to-cart-btn">🛒 Add to Cart — $3.49</button>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item active"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN 4: CART ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 4 · Cart &amp; Review</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span><span>🔋</span></div>
+          <div class="app-bar" style="background:linear-gradient(135deg,#f39c12,#e74c3c);">
+            <span class="icon">←</span>
+            <span class="title">🛒 Your Cart (2)</span>
+            <span class="icon">🗑️</span>
+          </div>
+          <div class="screen-content">
+            <div class="cart-item">
+              <span class="ci-icon">🥤</span>
+              <div class="ci-info">
+                <div class="ci-name">Classic Cola Remix</div>
+                <div class="ci-sub">MD · Cherry, Vanilla · Extra Ice</div>
+              </div>
+              <div class="ci-right">
+                <span class="ci-price">$3.49</span>
+                <div class="qty-control">
+                  <button>−</button>
+                  <span class="qty">1</span>
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="cart-item">
+              <span class="ci-icon">🍋</span>
+              <div class="ci-info">
+                <div class="ci-name">Mango Sunrise Lemonade</div>
+                <div class="ci-sub">LG · Mango, Ginger · Boba</div>
+              </div>
+              <div class="ci-right">
+                <span class="ci-price">$4.99</span>
+                <div class="qty-control">
+                  <button>−</button>
+                  <span class="qty">1</span>
+                  <button>+</button>
+                </div>
+              </div>
+            </div>
+            <div class="cart-summary">
+              <div class="sum-row"><span>Subtotal</span><span>$8.48</span></div>
+              <div class="sum-row"><span>Tax (8.5%)</span><span>$0.72</span></div>
+              <div class="pts-row"><span>⭐ Points you'll earn</span><span>+85 pts</span></div>
+              <div class="sum-row" style="margin-top:4px;"><span>Total</span><span>$9.20</span></div>
+            </div>
+            <div style="background:#fff;border-radius:10px;padding:10px 12px;margin-top:8px;box-shadow:0 1px 4px rgba(0,0,0,.06);">
+              <div style="font-size:.68rem;font-weight:700;margin-bottom:6px;">⏰ Pre-Order Time</div>
+              <div style="display:flex;gap:6px;">
+                <div style="flex:1;background:#ede9fe;border-radius:8px;padding:7px;text-align:center;font-size:.65rem;font-weight:700;color:var(--purple);">Now<br><span style="font-size:.6rem;color:var(--muted);">ASAP</span></div>
+                <div style="flex:1;background:var(--bg);border-radius:8px;padding:7px;text-align:center;font-size:.65rem;font-weight:600;">12:30 PM</div>
+                <div style="flex:1;background:var(--bg);border-radius:8px;padding:7px;text-align:center;font-size:.65rem;font-weight:600;">1:00 PM</div>
+                <div style="flex:1;background:var(--bg);border-radius:8px;padding:7px;text-align:center;font-size:.65rem;font-weight:600;">1:30 PM</div>
+              </div>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout →</button>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item active"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN 5: CHECKOUT ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 5 · Checkout &amp; Payment</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span><span>🔋</span></div>
+          <div class="checkout-header">
+            <div class="ch-label">Order Total</div>
+            <div class="ch-total">$9.20</div>
+          </div>
+          <div class="screen-content">
+            <div style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;">Payment Method</div>
+            <div class="payment-methods">
+              <div class="pm-opt selected">
+                <div class="pm-icon">💳</div>Card
+              </div>
+              <div class="pm-opt">
+                <div class="pm-icon">📱</div>Apple Pay
+              </div>
+              <div class="pm-opt">
+                <div class="pm-icon">🟢</div>Google Pay
+              </div>
+              <div class="pm-opt">
+                <div class="pm-icon">💵</div>Cash
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Card Number</label>
+              <div class="faux-input">•••• •••• •••• 4242 <span style="font-size:.6rem;color:var(--muted);">VISA</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+              <div class="field-group" style="margin:0;">
+                <label>Expiry</label>
+                <div class="faux-input">12 / 27</div>
+              </div>
+              <div class="field-group" style="margin:0;">
+                <label>CVV</label>
+                <div class="faux-input">•••</div>
+              </div>
+            </div>
+            <div class="pts-redeem-row">
+              <div>
+                <div class="prl">⭐ Redeem Points ($1.00 off)</div>
+                <div class="prs">Use 750 pts from 1,240 balance</div>
+              </div>
+              <div class="toggle-pill"><div class="handle"></div></div>
+            </div>
+            <div style="background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:.7rem;padding:3px 0;"><span style="color:var(--muted);">Subtotal</span><span>$8.48</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.7rem;padding:3px 0;"><span style="color:var(--muted);">Tax</span><span>$0.72</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.7rem;padding:3px 0;color:var(--green);font-weight:700;"><span>Points Discount</span><span>-$1.00</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:800;color:var(--purple);padding:4px 0;border-top:1px solid #f0f0f0;margin-top:2px;"><span>Total</span><span>$8.20</span></div>
+            </div>
+            <button class="place-order-btn">🔒 Place Order — $8.20</button>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item active"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SCREEN 6: ORDER CONFIRMATION ═══ -->
+    <div class="phone">
+      <span class="screen-label">Screen 6 · Order Confirmation</span>
+      <div class="phone-shell">
+        <div class="notch"><div class="cam"></div><div class="cam"></div></div>
+        <div class="phone-screen">
+          <div class="status-bar"><span>9:41</span><span>●●●●</span><span>🔋</span></div>
+          <div class="app-bar" style="background:linear-gradient(135deg,#2ecc71,#1abc9c);">
+            <span class="icon"></span>
+            <span class="title">Order Confirmed!</span>
+            <span class="icon"></span>
+          </div>
+          <div class="screen-content">
+            <div class="confirm-screen">
+              <div class="check-circle">✓</div>
+              <div class="c-title">Your drinks are being crafted! 🥤</div>
+              <div class="c-sub">Order #SC-4821 placed at 9:41 AM<br>Estimated ready time: <strong>12 min</strong></div>
+              <div class="order-details-card">
+                <div class="od-row">
+                  <span class="od-lbl">Classic Cola Remix (MD)</span>
+                  <span class="od-val">$3.49</span>
+                </div>
+                <div class="od-row">
+                  <span class="od-lbl">Mango Sunrise (LG)</span>
+                  <span class="od-val">$4.99</span>
+                </div>
+                <div class="od-row">
+                  <span class="od-lbl">Points redeemed</span>
+                  <span class="od-val" style="color:var(--green);">-$1.00</span>
+                </div>
+                <div class="od-row">
+                  <span class="od-lbl" style="font-weight:700;">Total Paid</span>
+                  <span class="od-val" style="color:var(--purple);">$8.20</span>
+                </div>
+              </div>
+              <div class="pts-earned-banner">
+                <span class="peb-icon">⭐</span>
+                <div>
+                  <div class="peb-pts">+82 pts earned!</div>
+                  <div class="peb-lbl">New balance: 572 pts (Gold Tier)</div>
+                </div>
+              </div>
+              <button class="track-order-btn">📍 Track My Order</button>
+              <button class="back-home-btn">← Back to Home</button>
+            </div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item"><span class="nav-icon">🏠</span>Home</div>
+            <div class="nav-item"><span class="nav-icon">🔍</span>Menu</div>
+            <div class="nav-item"><span class="nav-icon">⭐</span>Rewards</div>
+            <div class="nav-item active"><span class="nav-icon">📦</span>Orders</div>
+            <div class="nav-item"><span class="nav-icon">👤</span>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /phones-grid -->
+
+  <!-- ── App Features Summary ── -->
+  <div class="section-head">
+    <h2>App Feature Highlights</h2>
+    <p>Core capabilities built into the SipCraft mobile experience</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" style="border-top-color:#667eea;">
+      <div class="f-icon">⭐</div>
+      <h3>Points &amp; Rewards System</h3>
+      <p>Earn 10 points per $1 spent. Four loyalty tiers — Bronze, Silver, Gold, and Platinum — with increasingly valuable rewards and exclusive perks.</p>
+      <span class="f-tag" style="background:#ede9fe;color:#7c3aed;">10 pts / $1</span>
+    </div>
+    <div class="feat-card" style="border-top-color:#3498db;">
+      <div class="f-icon">⏰</div>
+      <h3>Pre-Order &amp; Skip the Line</h3>
+      <p>Schedule your order up to 2 hours in advance. Choose a pickup time and walk straight to the counter — no waiting during rush hours.</p>
+      <span class="f-tag" style="background:#dbeafe;color:#1d4ed8;">Schedule Ahead</span>
+    </div>
+    <div class="feat-card" style="border-top-color:#2ecc71;">
+      <div class="f-icon">🥤</div>
+      <h3>Drink Customizer</h3>
+      <p>Choose from 10+ base drinks, 40+ flavor syrups, and 8 add-ons. Save your favorite combinations as "Signature Drinks" for one-tap reordering.</p>
+      <span class="f-tag" style="background:#d1fae5;color:#065f46;">50+ Combos</span>
+    </div>
+    <div class="feat-card" style="border-top-color:#f39c12;">
+      <div class="f-icon">💳</div>
+      <h3>Seamless Checkout</h3>
+      <p>Pay with card, Apple Pay, Google Pay, or cash. Apply reward points at checkout for instant discounts. Real-time total updates as you customize.</p>
+      <span class="f-tag" style="background:#fef3c7;color:#92400e;">4 Payment Methods</span>
+    </div>
+    <div class="feat-card" style="border-top-color:#e74c3c;">
+      <div class="f-icon">📍</div>
+      <h3>Order Tracking</h3>
+      <p>Real-time status updates from "Order Received" to "Being Crafted" to "Ready for Pickup". Push notification when your order is ready.</p>
+      <span class="f-tag" style="background:#fee2e2;color:#991b1b;">Live Updates</span>
+    </div>
+    <div class="feat-card" style="border-top-color:#1abc9c;">
+      <div class="f-icon">🎉</div>
+      <h3>Specials &amp; Promotions</h3>
+      <p>Daily featured drinks, limited-time seasonal flavors, birthday rewards, and referral bonuses. Push notifications for flash deals and double-points days.</p>
+      <span class="f-tag" style="background:#d1fae5;color:#065f46;">Daily Specials</span>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>SipCraft Custom Drink Bar</strong> · Mobile App Mockups · University of Tulsa Management Class Project
+</footer>
+
+</body>
+</html>
